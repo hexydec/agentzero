@@ -2125,6 +2125,23 @@ final class browsersTest extends \PHPUnit\Framework\TestCase {
 				'app' => 'DuckDuckGo',
 				'appname' => 'DuckDuckGo',
 				'appversion' => '5'
+			],
+			'NetSurf/3.11 (Linux; x86_64)' => [
+				'string' => 'NetSurf/3.11 (Linux; x86_64)',
+				'category' => 'desktop',
+				'architecture' => 'x86',
+				'bits' => 64,
+				'kernel' => 'Linux',
+				'platform' => 'Linux',
+				'engine' => 'LibNSFB',
+				'browser' => 'NetSurf',
+				'browserversion' => '3.11'
+			],
+			'Dillo/3.1.0' => [
+				'string' => 'Dillo/3.1.0',
+				'engine' => 'Dillo Widget',
+				'browser' => 'Dillo',
+				'browserversion' => '3.1.0'
 			]
 		];
 		foreach ($strings AS $ua => $item) {

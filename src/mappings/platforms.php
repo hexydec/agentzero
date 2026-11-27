@@ -378,6 +378,12 @@ class platforms {
 					'platformversion' => $parts[1] ?? null
 				];
 			}),
+			'SerenityOS' => new props('exact', fn (string $value) : array => [
+				'type' => 'human',
+				'category' => 'desktop',
+				'kernel' => 'SerenityOS Kernel',
+				'platform' => $value
+			]),
 			'Android' => new props('exact', $fn['android']),
 			'Android/' => new props('start', fn (string $value) : array => [
 				'type' => 'human',

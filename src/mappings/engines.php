@@ -40,6 +40,11 @@ class engines {
 				'engine' => 'WebKit',
 				'engineversion' => \mb_substr($value, 12)
 			]),
+			'LibWeb+LibJS/' => new props('start', fn (string $value) : array => [
+				'type' => 'human',
+				'engine' => 'LibWeb',
+				'engineversion' => \mb_substr($value, 13)
+			])
 		];
 	}
 }

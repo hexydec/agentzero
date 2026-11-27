@@ -284,4 +284,70 @@ final class enginesTest extends \PHPUnit\Framework\TestCase {
 			$this->assertEquals($item, lib::parse($ua), $ua);
 		}
 	}
+
+	public function testLibWeb() : void {
+		$strings = [
+			'Mozilla/5.0 (Linux; x86_64) LibWeb+LibJS/1.0 Ladybird/1.0' => [
+				'string' => 'Mozilla/5.0 (Linux; x86_64) LibWeb+LibJS/1.0 Ladybird/1.0',
+				'type' => 'human',
+				'category' => 'desktop',
+				'architecture' => 'x86',
+				'bits' => 64,
+				'kernel' => 'Linux',
+				'platform' => 'Linux',
+				'engine' => 'LibWeb',
+				'engineversion' => '1.0',
+				'browser' => 'Ladybird',
+				'browserversion' => '1.0'
+			],
+			'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) LibWeb+LibJS/1.0 Ladybird/1.0' => [
+				'string' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) LibWeb+LibJS/1.0 Ladybird/1.0',
+				'type' => 'human',
+				'category' => 'desktop',
+				'vendor' => 'Apple',
+				'device' => 'Macintosh',
+				'processor' => 'Intel',
+				'architecture' => 'x86',
+				'bits' => 64,
+				'kernel' => 'Linux',
+				'platform' => 'Mac OS X',
+				'platformversion' => '10.15.7',
+				'engine' => 'LibWeb',
+				'engineversion' => '1.0',
+				'browser' => 'Ladybird',
+				'browserversion' => '1.0'
+			],
+			'Mozilla/5.0 (Macintosh; arm64 Mac OS X) LibWeb+LibJS/1.0 Ladybird/1.0' => [
+				'string' => 'Mozilla/5.0 (Macintosh; arm64 Mac OS X) LibWeb+LibJS/1.0 Ladybird/1.0',
+				'type' => 'human',
+				'category' => 'desktop',
+				'vendor' => 'Apple',
+				'device' => 'Macintosh',
+				'architecture' => 'Arm',
+				'bits' => 64,
+				'kernel' => 'Linux',
+				'platform' => 'Mac OS X',
+				'engine' => 'LibWeb',
+				'engineversion' => '1.0',
+				'browser' => 'Ladybird',
+				'browserversion' => '1.0'
+			],
+			'Mozilla/5.0 (SerenityOS; x86_64) LibWeb+LibJS/1.0 Ladybird/1.0' => [
+				'string' => 'Mozilla/5.0 (SerenityOS; x86_64) LibWeb+LibJS/1.0 Ladybird/1.0',
+				'type' => 'human',
+				'category' => 'desktop',
+				'architecture' => 'x86',
+				'bits' => 64,
+				'kernel' => 'SerenityOS Kernel',
+				'platform' => 'SerenityOS',
+				'engine' => 'LibWeb',
+				'engineversion' => '1.0',
+				'browser' => 'Ladybird',
+				'browserversion' => '1.0'
+			],
+		];
+		foreach ($strings AS $ua => $item) {
+			$this->assertEquals($item, lib::parse($ua), $ua);
+		}
+	}
 }

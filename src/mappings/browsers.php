@@ -35,7 +35,8 @@ class browsers {
 			'vivobrowser' => 'Vivo Browser',
 			'android-com.vivo.browser' => 'Vivo Browser',
 			'kiwi chrome' => 'Kiwi Browser',
-			'duckduckgo' => 'DuckDuckGo'
+			'duckduckgo' => 'DuckDuckGo',
+			'netsurf' => 'NetSurf'
 		];
 		$data = ['type' => 'human'];
 		$browser = \mb_strtolower(\array_shift($parts));
@@ -150,6 +151,17 @@ class browsers {
 			'CocCoc/' => new props('start', $fn['browserslash']),
 			'Obigo/' => new props('start', $fn['browserslash']),
 			'VivoBrowser/' => new props('start', $fn['browserslash']),
+			'NetSurf/' => new props('start', fn (string $value, int $i, array $tokens, string $key, array $config = []) : array => [
+				'browser' => 'NetSurf',
+				'browserversion' => \mb_substr($value, 8),
+				'engine' => 'LibNSFB'
+			]),
+			'Ladybird/' => new props('start', $fn['browserslash']),
+			'Dillo/' => new props('start', fn (string $value, int $i, array $tokens, string $key, array $config = []) : array => [
+				'browser' => 'Dillo',
+				'browserversion' => \mb_substr($value, 6),
+				'engine' => 'Dillo Widget'
+			]),
 			'com.vivo.browser/' => new props('any', $fn['browserslash']),
 			'QQBrowser/' => new props('any', function (string $value, int $i, array $tokens, string $key, array $config = []) use ($fn) : array {
 				return $fn['browserslash'](\mb_substr($value, \mb_stripos($value, 'QQBrowser/') ?: 0), $i, $tokens, $key, $config); // sometimes missing a space from previous declaration, and MQQBrowser for mobile.
