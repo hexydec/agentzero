@@ -20,7 +20,7 @@
 		"classmap": ["src/", "tests/"]
 	},
     "scripts": {
-        "test": "phpunit",
+        "test": "@php -d xdebug.mode=coverage vendor/bin/phpunit",
         "analyse": "@php -d opcache.enable_cli=0 vendor/bin/phpstan analyse --memory-limit=512M"
     },
     "require-dev": {
